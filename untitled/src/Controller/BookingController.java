@@ -53,7 +53,52 @@ public class BookingController {
         return checkThanhCong;
     }
 
-    public Object createOrder(List<String> seatIds) {
-        return "Order_Data";
+    public boolean soldSeats(List<String> seatIds) {
+        boolean checkThanhCong = true;
+        for (String id : seatIds) {
+            for (Seat seat : listGhe) {
+                if (seat.getId().equalsIgnoreCase(id.trim())) {
+                    if (!seat.markAsSold()) {
+                        checkThanhCong = false;
+                    }
+                }
+            }
+        }
+        return checkThanhCong;
+    }
+
+    public boolean emptySeats(List<String> seatIds) {
+        boolean checkThanhCong = true;
+        for (String id : seatIds) {
+            for (Seat seat : listGhe) {
+                if (seat.getId().equalsIgnoreCase(id.trim())) {
+                    if (!seat.markAsEmpty()) {
+                        checkThanhCong = false;
+                    }
+                }
+            }
+        }
+        return checkThanhCong;
+    }
+
+    public Order createOrder(List<String> seatIds, int loaiVeChoice) {
+        Order donHangMoi = new Order();
+
+        donHangMoi.setId("ORD-" + System.currentTimeMillis());
+        donHangMoi.setNumSeats(seatIds.size());
+        donHangMoi.setStatus("Đang chờ thanh toán");
+
+        Ticket ticketSample;
+        String seatSample = seatIds.isEmpty() ? "UNKNOWN" : seatIds.get(0);
+
+        if (loaiVeChoice == 2) {
+            ticketSample = new Student_OldTicket("TK-" + System.currentTimeMillis(), seatSample, "R01", "QR-STUDENT", true);
+        } else {
+            ticketSample = new BasicTicket("TK-" + System.currentTimeMillis(), seatSample, "R01", "QR-BASIC", true);
+        }
+
+        donHangMoi.setTicket(ticketSample);
+
+        return donHangMoi;
     }
 }

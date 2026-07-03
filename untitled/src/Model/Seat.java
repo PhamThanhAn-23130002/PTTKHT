@@ -24,13 +24,19 @@ public class Seat {
     }
 
     public boolean markAsSold() {
-        this.status = "Đã bán";
-        return true;
+        if (this.status.equals("Đang giữ")) {
+            this.status = "Đã bán";
+            return true;
+        }
+        return false;
     }
 
     public boolean markAsEmpty() {
-        this.status = "Trống";
-        return true;
+        if (this.status.equals("Đang giữ")) {
+            this.status = "Trống";
+            return true;
+        }
+        return false;
     }
 
     public String getId() { return id; }
