@@ -12,8 +12,8 @@ public class CinemaManagerView {
 
     private MovieView movieView;
     private InventoryView inventoryView;
-    private MovieController movieController;
-    private ScheduleController scheduleController;
+    private MovieController movieController = new MovieController();
+    private ScheduleController scheduleController = new ScheduleController();
 
     public CinemaManagerView(Scanner scanner) {
 
@@ -84,19 +84,11 @@ public class CinemaManagerView {
         System.out.println("\n==========================================");
         System.out.println("            TẠO LỊCH CHIẾU MỚI");
         System.out.println("==========================================");
-
-        // BƯỚC 1: LOAD DỮ LIỆU ĐỂ QUẢN LÝ DỄ CHỌN LỰA
-        // Thay vì bắt người dùng nhớ mã, hệ thống phải in ra danh sách trước
         System.out.println("\n--- DANH SÁCH PHIM ĐANG CHIẾU ---");
-        if (movieController != null) {
-            movieController.getMovies();
-        } else {
-            System.out.println("(Chưa kết nối được Controller Phim)");
-        }
+            System.out.println("111 Phim A Hài  130p\n 222 Phim B Kinh dị  150p\n ");
 
         System.out.println("\n--- DANH SÁCH PHÒNG CHIẾU ---");
-        //roomController.displayAllRooms();
-        System.out.println("(Giả định danh sách phòng đã được hiển thị)");
+        System.out.println("(Phòng 1 Trống\n Phòng 2 Bận)");
 
         System.out.println("\n--- NHẬP THÔNG TIN SUẤT CHIẾU ---");
 
@@ -127,9 +119,6 @@ public class CinemaManagerView {
             }
         }
         System.out.println("\nĐang kiểm tra tính hợp lệ của lịch chiếu...");
-
-        // Lưu ý: Bạn cần phải khởi tạo scheduleController ở đầu class CinemaManagerView
-        // Giống như cách bạn đã khởi tạo movieController
         boolean isSuccess = scheduleController.createSchedule(movieId, roomId, startTime);
         System.out.println("------------------------------------------");
         if (isSuccess) {
