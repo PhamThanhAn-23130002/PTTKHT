@@ -1,21 +1,25 @@
 package View;
 
+import Controller.BookingController;
 import Controller.CheckoutController;
 import Controller.VoucherController;
 import Model.*;
+
+import java.util.List;
 import java.util.Scanner;
 
 public class CheckOutView {
     private final Scanner scanner;
     private final CheckoutController checkoutController = new CheckoutController();
     private final VoucherController voucherController = new VoucherController();
+    private BookingController bookingController;
 
     public CheckOutView(Scanner scanner) {
         this.scanner = scanner;
+        this.bookingController = new BookingController();
     }
 
-    public void displayCheckOutMenu(Object donHang) {
-        Order order = (Order) donHang;
+    public void displayCheckOutMenu(Order donHang, List<String> seatIds) {
         int choice = -1;
         while (choice != 0) {
             System.out.println("==========================================");
@@ -25,7 +29,7 @@ public class CheckOutView {
             String vCode = scanner.nextLine();
             Voucher v = voucherController.findVoucherByCode(vCode);
 
-            double total = checkoutController.calculateTotalAmount(order, v);
+            double total = checkoutController.calculateTotalAmount(donHang, v);
             System.out.println("Tổng tiền thanh toán: " + total);
 
             System.out.println("1. Thanh toán bằng MoMo (E_Wallet)");
@@ -38,6 +42,7 @@ public class CheckOutView {
 
                 if (choice == 0) {
                     System.out.println(">> Đã hủy giao dịch.");
+                    bookingController.emptySeats(seatIds);
                     break;
                 }
 
@@ -55,8 +60,9 @@ public class CheckOutView {
                         continue;
                 }
 
-                if (checkoutController.processPayment(order, v, method)) {
+                if (checkoutController.processPayment(donHang, v, method)) {
                     System.out.println(">> Đang xử lý giao dịch... THÀNH CÔNG! Đã xuất vé.");
+                    bookingController.soldSeats(seatIds);
                     choice = 0;
                 } else {
                     System.out.println(">> Giao dịch thất bại! Vui lòng thử lại.");

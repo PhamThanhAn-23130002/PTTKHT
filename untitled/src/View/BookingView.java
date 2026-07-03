@@ -3,6 +3,7 @@ package View;
 import Controller.BookingController;
 import Model.Movie;
 import Model.MovieScreening;
+import Model.Order;
 import Model.Seat;
 
 import java.util.Arrays;
@@ -87,11 +88,17 @@ public class BookingView {
 
         if (holdSuccess) {
             System.out.println("Thành công: Cập nhật ghế sang [Đang giữ]. Đồng hồ đếm ngược 10:00 đã kích hoạt!");
-            Object donHang = bookingController.createOrder(selectedSeatIds);
+            System.out.println("\n--- CHỌN LOẠI VÉ ---");
+            System.out.println("1. Vé Cơ Bản (60.000 VND)");
+            System.out.println("2. Vé HSSV - Người cao tuổi (45.000 VND)");
+            System.out.print("Nhập lựa chọn của bạn: ");
+            int loaiVeChoice = Integer.parseInt(scanner.nextLine());
+
+            Order donHang = bookingController.createOrder(selectedSeatIds, loaiVeChoice);
             System.out.println("Hệ thống: Đã khởi tạo đơn hàng .");
             System.out.println(">> Bạn đã hoàn thành chọn vé. Sẵn sàng chuyển hướng sang bước Thanh Toán!");
             CheckOutView thanhToanView = new CheckOutView(scanner);
-            thanhToanView.displayCheckOutMenu(donHang);
+            thanhToanView.displayCheckOutMenu(donHang, selectedSeatIds);
         } else {
             System.out.println("Thất bại: Xung đột dữ liệu! Ghế bạn chọn không hợp lệ hoặc vừa bị người khác mua mất.");
         }
